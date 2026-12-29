@@ -35,12 +35,9 @@
   const grow = $('#proceso');
   const steps = $$('.step', grow);
   const meter = $('.grow-meter', grow);
-  const stem = $('#stem');
+  const growVideo = $('.proceso-video', grow);
   const scaleImg = $('.scale-bg img');
   const scaleSec = $('.scale');
-
-  const stemLen = 1; // pathLength="1" en el SVG
-  stem.style.strokeDasharray = stemLen;
 
   /* Enredadera de servicios: tallo ondulado con hojas que brotan a medida que crece */
   const services = $('#servicios');
@@ -89,6 +86,21 @@
     vineNodes.forEach((n) => n.el.classList.toggle('on', n.t <= v));
   }
 
+  /* Video de la planta: el tiempo sigue al scroll con suavizado */
+  let gTarget = 0, gCur = 0, gLooping = false, gReady = false;
+  const gOnReady = () => { gReady = true; gKick(); };
+  if (growVideo.readyState >= 1) gReady = true;
+  growVideo.addEventListener('loadedmetadata', gOnReady, { once: true });
+  growVideo.addEventListener('error', () => grow.classList.add('no-video'));
+  function gKick() { if (!gLooping && gReady) { gLooping = true; requestAnimationFrame(gTick); } }
+  function gTick() {
+    gCur += (gTarget - gCur) * 0.14;
+    if (Math.abs(gTarget - gCur) < 0.0005) gCur = gTarget;
+    const t = gCur * (growVideo.duration || 0);
+    if (Math.abs(growVideo.currentTime - t) > 0.01) growVideo.currentTime = t;
+    if (gCur !== gTarget) requestAnimationFrame(gTick); else gLooping = false;
+  }
+
   let pinned = false;
   let ticking = false;
   const last = { stage: -1, p: -1, v: -1, nav: null, wa: null, sy: null };
@@ -121,7 +133,8 @@
     const pr = Math.round(p * 1000) / 1000;
     if (pr !== last.p) {
       last.p = pr;
-      stem.style.strokeDashoffset = stemLen * (1 - clamp(pr / 0.82));
+      gTarget = clamp(pr / 0.85);
+      gKick();
       meter.style.setProperty('--p', pr);
       const st = stageFor(pr);
       if (st !== last.stage) {
@@ -156,7 +169,7 @@
     grow.dataset.stage = 4;
     steps.forEach((s) => s.classList.add('on'));
     meter.style.setProperty('--p', 1);
-    stem.style.strokeDashoffset = 0;
+    gTarget = 1; gCur = 1; gKick(); if (growVideo.duration) growVideo.currentTime = growVideo.duration;
     buildVine(); setVine(1);
     scaleImg.style.transform = '';
     $$('.reveal, .stagger').forEach((el) => el.classList.add('in', 'done'));
@@ -297,5 +310,69 @@
   applyHeroMode();
 
   if (reduce.matches) pinToFinalStates();
+  /* Trabajos: galería a pantalla completa entre las fotos */
+  const frames = $$('.works-grid .frame');
+  const lb = $('#lightbox');
+  if (frames.length && lb && lb.showModal) {
+    const lbImg = $('.lb-img', lb), lbCap = $('.lb-cap', lb), lbCount = $('.lb-count', lb);
+    const big = (img) => img.getAttribute('src').replace('-800', '-1400');
+    let idx = 0, startX = null;
+    const show = (i, first) => {
+      idx = (i + frames.length) % frames.length;
+      const img = $('img', frames[idx]);
+      const apply = () => {
+        lbImg.src = big(img); lbImg.alt = img.alt; lbCap.textContent = img.alt;
+        lbCount.textContent = (idx + 1) + ' / ' + frames.length;
+        lbImg.classList.remove('swap');
+        [1, -1].forEach((d) => { new Image().src = big($('img', frames[(idx + d + frames.length) % frames.length])); });
+      };
+      if (first || reduce.matches) apply(); else { lbImg.classList.add('swap'); setTimeout(apply, 200); }
+    };
+    const open = (i) => { show(i, true); lb.showModal(); root.classList.add('lb-open'); };
+    frames.forEach((f, i) => {
+      const img = $('img', f);
+      f.tabIndex = 0; f.setAttribute('role', 'button'); f.setAttribute('aria-label', 'Ampliar foto: ' + img.alt);
+      f.addEventListener('click', () => open(i));
+      f.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(i); } });
+    });
+    $('.lb-prev', lb).addEventListener('click', () => show(idx - 1));
+    $('.lb-next', lb).addEventListener('click', () => show(idx + 1));
+    $('.lb-close', lb).addEventListener('click', () => lb.close());
+    lb.addEventListener('close', () => root.classList.remove('lb-open'));
+    lb.addEventListener('click', (e) => { if (e.target === lb) lb.close(); });
+    lb.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') show(idx - 1);
+      if (e.key === 'ArrowRight') show(idx + 1);
+    });
+    lb.addEventListener('touchstart', (e) => { startX = e.touches[0].clientX; }, { passive: true });
+    lb.addEventListener('touchend', (e) => {
+      if (startX === null) return;
+      const dx = e.changedTouches[0].clientX - startX; startX = null;
+      if (Math.abs(dx) > 50) show(idx + (dx < 0 ? 1 : -1));
+    });
+  }
+
+  /* Contacto: la luz del fondo sigue al mouse, con suavizado */
+  const card = $('.contact-card');
+  if (card && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    let tx = 0, ty = 0, cx = 0, cy = 0, running = false;
+    const step = () => {
+      cx += (tx - cx) * 0.06;
+      cy += (ty - cy) * 0.06;
+      card.style.setProperty('--gx', cx.toFixed(1) + 'px');
+      card.style.setProperty('--gy', cy.toFixed(1) + 'px');
+      if (Math.abs(tx - cx) > 0.3 || Math.abs(ty - cy) > 0.3) requestAnimationFrame(step); else running = false;
+    };
+    const go = () => { if (!running && !reduce.matches) { running = true; requestAnimationFrame(step); } };
+    card.addEventListener('pointermove', (e) => {
+      const r = card.getBoundingClientRect();
+      // La luz nace arriba a la derecha (85% del ancho, 0% del alto) y se acerca al mouse
+      tx = (e.clientX - r.left - r.width * 0.85) * 0.8;
+      ty = (e.clientY - r.top) * 0.8;
+      go();
+    });
+    card.addEventListener('pointerleave', () => { tx = 0; ty = 0; go(); });
+  }
+
   update();
 })();
