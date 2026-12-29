@@ -13,7 +13,7 @@ Sitio estático (HTML, CSS y JS sin framework) en `sitio/`; vista previa con `py
 Personas y administradores que necesitan un jardín hecho, mantenido o regado: dueños de casas, edificios, complejos residenciales, barrios privados, chacras y campos deportivos. Muchas veces llegan desde el celular y quieren escribir por WhatsApp a Gonzalo para consultar o pedir presupuesto, rápido y sin formulario.
 
 ## Product Purpose
-Sitio de VitaVerde (jardinería y paisajismo, Montevideo, Uruguay) que explica qué hacen y lleva a la consulta por WhatsApp. Éxito: que el visitante entienda en segundos qué servicios hay y escriba.
+Sitio de VitaVerde (jardinería y paisajismo, Uruguay) que explica qué hacen y lleva a la consulta por WhatsApp. Éxito: que el visitante entienda en segundos qué servicios hay y escriba.
 
 ## Positioning
 Empresa familiar con más de 20 años de trayectoria, que cubre diseño y construcción, riego, mantenimiento y venta de productos en un solo equipo, desde balcones hasta campos deportivos. Asesoran la elección de plantas según clima, suelo y luz.
@@ -31,7 +31,7 @@ Empresa familiar con más de 20 años de trayectoria, que cubre diseño y constr
 - Reportes cortos y ediciones puntuales; no sacar capturas con el navegador.
 
 ## Brand Commitments
-Nombre VitaVerde y zona Montevideo, confirmados por el usuario (2026-12-29). La web original y el logo viejo dicen "JardinArte"; el sitio usa VitaVerde. Sin logo propio: se usa un wordmark de texto.
+Nombre VitaVerde, confirmado por el usuario (2026-12-29). Zona de trabajo: Uruguay, a la espera de que el dueño indique si corresponde otra (el usuario mencionó Montevideo; no se muestra en el sitio). La web original y el logo viejo dicen "JardinArte"; el sitio usa VitaVerde. Sin logo propio: se usa un wordmark de texto.
 
 ## Evidence on Hand
 Datos confirmados en la web original (https://www.vitaverde.com.uy/). No hay reseñas, testimonios, garantías ni cifras que mostrar, y no se deben inventar. Las 5 fotos de "Trabajos realizados" son de ejemplo (Unsplash) y provisorias; las de servicios vienen de la web vieja y parecen de banco; las de ambiente del hero están hechas con IA. Ninguna es un trabajo propio. Detalle en `review/PENDIENTES.md`.

@@ -375,4 +375,5 @@
   }
 
   update();
+  clearTimeout(window.__vvBoot); // main.js terminó bien: se cancela el respaldo
 })();

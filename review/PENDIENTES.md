@@ -3,7 +3,7 @@
 ## Datos
 - **Nombre de marca:** VitaVerde confirmado por el usuario (2026-12-29). La web vieja, el logo y la FAQ dicen "JardinArte"; avisar al dueño del cambio.
 - **Email:** jardinarte.gu@gmail.com lleva el nombre viejo. ¿Hay un email de VitaVerde?
-- **Zona de trabajo:** Montevideo confirmado por el usuario (2026-12-29). La web vieja dice solo "Uruguay" y el logo viejo "Punta del Este"; falta decidir si se muestra en el sitio y cuánto abarca (¿solo Montevideo o también el interior?).
+- **Zona de trabajo:** el sitio dice "Uruguay" (como la web vieja). El usuario mencionó Montevideo y el logo viejo dice "Punta del Este"; el dueño debe indicar la zona correcta.
 - **WhatsApp de Fernando:** solo el 099 516 722 (Gonzalo) figura como WhatsApp. ¿El 099 817 411 también tiene WhatsApp?
 - **Redes sociales:** no se encontraron. ¿Tienen Instagram o Facebook?
 - **Logo de VitaVerde:** no existe. El sitio usa un wordmark de texto.

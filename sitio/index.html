@@ -24,6 +24,8 @@
       '(prefers-reduced-motion: reduce)'
     ];
     document.documentElement.classList.add('js');
+    /* Respaldo: si main.js no termina de cargar, se retira .js y todo el contenido queda visible */
+    window.__vvBoot = setTimeout(function () { document.documentElement.classList.remove('js'); }, 5000);
     if (!HERO_GATES.some(function (q) { return matchMedia(q).matches; })) document.documentElement.classList.add('scrub');
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -162,8 +164,8 @@
           <div class="service-text">
             <span class="num">02</span>
             <h3>Servicio de riego</h3>
-            <p>Instalamos riego por aspersión, por goteo o una mezcla de los dos. Y lo mantenemos: revisamos aspersores, reparamos pérdidas y ajustamos la programación en cada estación.</p>
-            <ul class="chips"><li>Aspersión</li><li>Goteo</li><li>Ajuste por estación</li></ul>
+            <p>Instalamos y mantenemos tu riego: por aspersión, por goteo o híbrido.</p>
+            <ul class="chips"><li>Aspersión</li><li>Goteo</li></ul>
           </div>
         </article>
 
