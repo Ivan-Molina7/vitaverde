@@ -18,3 +18,7 @@
 ## Fotos provisorias (Unsplash)
 - "Trabajos realizados" usa 5 fotos de Unsplash (obra1 a obra5), NO son trabajos del negocio. Hay una nota visible que lo aclara y un comentario PROVISORIO en el HTML.
 - Reemplazar por fotos propias antes de mostrarlo como sitio real. Créditos en `review/unsplash-credits.txt`.
+
+## Imágenes del hero (IA)
+- El boceto y la foto final del hero están generados con IA (Flow). Son solo ambiente visual y no se presentan como trabajos del negocio.
+- Decidir con el dueño si el sitio final debe decir que son imágenes generadas, o reemplazarlas por fotos reales de un jardín de VitaVerde.

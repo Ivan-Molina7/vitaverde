@@ -1,7 +1,7 @@
 # Estado (2026-12-29)
 
 ## Hecho
-- Primera versión completa en `sitio/`: hero vacío, valores (tramo cálido), 4 servicios, escala, "Proceso que crece", trabajos con marcos neutros, preguntas, contacto por WhatsApp y pie con noindex.
+- Primera versión completa en `sitio/`: valores (tramo cálido), 4 servicios, escala, "Proceso que crece", trabajos con marcos neutros, preguntas, contacto por WhatsApp y pie con noindex.
 - Fotos de la web vieja convertidas a WebP (800 y 1400 px) en `sitio/assets/images/`. Originales en `raw/web/`.
 - Comprobado: sintaxis JS, cero rayas largas y cero palabras de catálogo, imágenes enlazadas existen, contraste de colores calculado, servidor local responde 200.
 
@@ -13,3 +13,9 @@
 ## Sin verificar
 - Nada se vio en un navegador ni en un celular real (sin capturas, por regla).
 - No se probó cómo se ve en la pantalla: tirones del scroll, ritmo de la planta, legibilidad y desbordes en 375 px.
+
+## Hero (2026-12-29)
+- Integrado el scrub boceto a foto (barrido). Video 7 s, 1600x900, 7,6 MB. Póster = boceto, respaldo = foto final.
+- Regenerar: ffmpeg con `crop=iw*0.916:ih*0.916,scale=1600:900` y `xfade=transition=smoothleft:duration=6.2:offset=0.3`, `-crf 27 -g 8 -keyint_min 8 -an` (ver historial del chat; imágenes en `raw/`).
+- Sin velo sobre la imagen: el texto va en una tarjeta translúcida angosta (`.hero-card`, 440 px máx, columna izquierda). Se probó oscurecer el video: con 35% no alcanza para texto claro y con 50% apaga la foto.
+- Sin verificar: se ve y se siente el scroll, el largo de 400vh, el título en 3 líneas dentro de la tarjeta, el texto en celular (no medido) y Chrome real.

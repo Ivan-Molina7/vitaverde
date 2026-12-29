@@ -25,7 +25,7 @@ Skill: `.claude/skills/sitio-cinematico` (modo SIN video, sin Higgsfield). Web o
 - Dirección: fresca y luminosa (blanco roto verdoso, salvia, verde bosque, piedra). La sección de valores lleva un tono cálido humano (lino y miel).
 - Acento miel en dosis raras (foco, énfasis). La CTA de WhatsApp va en verde bosque.
 - Tipografías: Bricolage Grotesque (display), Figtree (cuerpo), DM Mono (etiquetas).
-- Hero: contenedor VACÍO (`#hero-media`), sin formas inventadas, listo para el video de Flow (Prompt B) o la secuencia en móvil.
+- Hero: transición de un boceto (acuarela y tinta) a la foto final, controlada por el scroll. `assets/hero-scrub.mp4` se arma con ffmpeg a partir de `raw/hero-boceto.jpg` y `raw/hero-final.jpg` (barrido suave, sin video de IA; receta en ESTADO.md). Imágenes de ambiente hechas con IA. Escritorio: el video avanza con el scroll (hero de 400vh). Celular, tablet vertical y movimiento reducido: imagen fija `hero-ending.jpg`. Las 5 condiciones están en `window.HERO_GATES` (index.html) y en el CSS: deben coincidir.
 - Interacción distintiva: "Proceso que crece". Una planta SVG crece de semilla a árbol con el scroll a lo largo de los 4 pasos.
 - Trabajos realizados: 5 fotos de ejemplo de Unsplash (PROVISORIO, con nota visible), a reemplazar por fotos propias. Nunca imágenes de IA.
 - Fotos de la web actual: solo como ambiente de servicios, nunca como trabajos propios.
