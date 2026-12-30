@@ -298,7 +298,9 @@ html.scrub .t-fixed { display: none; }
   .grow-copy .eyebrow { display: none; }
   .grow-copy .h2 { font-size: 1.55rem; }
   .grow-cta { margin-top: .8rem; }
+  .proceso-video, .proceso-still { height: min(38svh, 420px); }   /* la planta con más protagonismo en celular */
 }
+@media (max-height: 740px) and (max-width: 899px) { .proceso-video, .proceso-still { height: 30svh; } }
 @media (max-height: 640px) and (max-width: 899px) { .proceso-video, .proceso-still { height: 22svh; } .step p { display: none; } }
 
 /* TRABAJOS: marcos neutros */
