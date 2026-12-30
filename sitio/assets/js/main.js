@@ -29,6 +29,17 @@
 
   /* Elementos manejados por el scroll */
   const nav = $('#nav');
+  const navToggle = $('.nav-toggle');
+  const setMenu = (open) => {
+    nav.classList.toggle('open', open);
+    navToggle.setAttribute('aria-expanded', open);
+    navToggle.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+  };
+  navToggle.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+  $$('.nav-links a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
+  document.addEventListener('click', (e) => { if (!nav.contains(e.target)) setMenu(false); });
+  matchMedia('(min-width: 860px)').addEventListener('change', () => setMenu(false));
   const topbar = $('.topbar');
   const wa = $('#wa-float');
   const hero = $('.hero');
