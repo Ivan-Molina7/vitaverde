@@ -93,6 +93,20 @@
   if (growVideo.readyState >= 1) gReady = true;
   growVideo.addEventListener('loadedmetadata', gOnReady, { once: true });
   growVideo.addEventListener('error', () => grow.classList.add('no-video'));
+  // Celular: Safari/Chrome móvil no dejan mover un video que aún no cargó. Se baja entero como blob (2 MB) al acercarse la sección.
+  let gLoading = false;
+  function gLoad() {
+    if (gLoading || gReady) return;
+    gLoading = true;
+    const src = growVideo.getAttribute('src');
+    const fail = () => grow.classList.add('no-video');
+    fetch(src).then((r) => (r.ok ? r.blob() : Promise.reject())).then((b) => {
+      growVideo.addEventListener('loadedmetadata', gOnReady, { once: true });
+      growVideo.src = URL.createObjectURL(b);
+      growVideo.load();
+    }).catch(fail);
+    setTimeout(() => { if (!gReady) fail(); }, 12000);
+  }
   function gKick() { if (!gLooping && gReady) { gLooping = true; requestAnimationFrame(gTick); } }
   function gTick() {
     gCur += (gTarget - gCur) * 0.14;
@@ -131,7 +145,7 @@
 
     // Hero en celular: la foto se revela sobre el boceto con el scroll
     if (root.classList.contains('wipe')) {
-      const w = Math.round(clamp((heroProgress() - 0.08) / 0.72) * 1000) / 1000;
+      const w = Math.round(clamp((heroProgress() - 0.06) / 0.9) * 1000) / 1000;
       if (w !== last.w) { last.w = w; stage.style.setProperty('--wipe', w); }
     }
 
@@ -139,6 +153,7 @@
 
     // Proceso que crece
     const g = grow.getBoundingClientRect();
+    if (g.top < vh * 2.5) gLoad();
     const p = clamp(-g.top / (g.height - vh));
     const pr = Math.round(p * 1000) / 1000;
     if (pr !== last.p) {
