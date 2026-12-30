@@ -90,19 +90,17 @@
   /* Video de la planta: el tiempo sigue al scroll con suavizado */
   let gTarget = 0, gCur = 0, gLooping = false, gReady = false;
   const gOnReady = () => { gReady = true; gKick(); };
-  if (growVideo.readyState >= 1) gReady = true;
-  growVideo.addEventListener('loadedmetadata', gOnReady, { once: true });
   growVideo.addEventListener('error', () => grow.classList.add('no-video'));
-  // Celular: Safari/Chrome móvil no dejan mover un video que aún no cargó. Se baja entero como blob (2 MB) al acercarse la sección.
+  // iPhone: con solo los metadatos el video no muestra cuadros al moverlo. Se baja entero como blob (2 MB) al acercarse la sección y recién entonces se mueve.
   let gLoading = false;
   function gLoad() {
-    if (gLoading || gReady) return;
+    if (gLoading) return;
     gLoading = true;
     const src = growVideo.getAttribute('src');
     const fail = () => grow.classList.add('no-video');
     fetch(src).then((r) => (r.ok ? r.blob() : Promise.reject())).then((blob) => {
       const b = new Blob([blob], { type: 'video/mp4' });
-      growVideo.addEventListener('loadedmetadata', gOnReady, { once: true });
+      growVideo.addEventListener('loadeddata', gOnReady, { once: true });
       growVideo.src = URL.createObjectURL(b);
       growVideo.load();
     }).catch(fail);
