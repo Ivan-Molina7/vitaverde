@@ -100,19 +100,34 @@
     gLoading = true;
     const src = growVideo.getAttribute('src');
     const fail = () => grow.classList.add('no-video');
-    fetch(src).then((r) => (r.ok ? r.blob() : Promise.reject())).then((b) => {
+    fetch(src).then((r) => (r.ok ? r.blob() : Promise.reject())).then((blob) => {
+      const b = new Blob([blob], { type: 'video/mp4' });
       growVideo.addEventListener('loadedmetadata', gOnReady, { once: true });
       growVideo.src = URL.createObjectURL(b);
       growVideo.load();
     }).catch(fail);
     setTimeout(() => { if (!gReady) fail(); }, 12000);
   }
+  // iPhone: un salto a la vez; si se piden varios, solo cuenta el último (igual que el hero en escritorio)
+  let gBusy = false, gPending = null, gBusyTimer = 0;
+  function gSeek(t) {
+    if (gBusy) { gPending = t; return; }
+    gBusy = true;
+    clearTimeout(gBusyTimer);
+    gBusyTimer = setTimeout(gDone, 500);   // si el navegador no avisa, no se queda trabado
+    growVideo.currentTime = t;
+  }
+  function gDone() {
+    gBusy = false; clearTimeout(gBusyTimer);
+    if (gPending !== null) { const t = gPending; gPending = null; gSeek(t); }
+  }
+  growVideo.addEventListener('seeked', gDone);
   function gKick() { if (!gLooping && gReady) { gLooping = true; requestAnimationFrame(gTick); } }
   function gTick() {
     gCur += (gTarget - gCur) * 0.14;
     if (Math.abs(gTarget - gCur) < 0.0005) gCur = gTarget;
     const t = gCur * (growVideo.duration || 0);
-    if (Math.abs(growVideo.currentTime - t) > 0.01) growVideo.currentTime = t;
+    if (Math.abs(growVideo.currentTime - t) > 0.01) gSeek(t);
     if (gCur !== gTarget) requestAnimationFrame(gTick); else gLooping = false;
   }
 
