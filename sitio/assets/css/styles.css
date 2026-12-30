@@ -453,3 +453,8 @@ html.wipe .t-fixed { display: none; }
 }
 
 @media (max-width:899px){ .service .chips, .service-text .more { display: none; } }
+
+/* iPhone: al achicarse la barra del navegador, las escenas fijas siguen el alto real y no dejan hueco */
+@supports (height: 100dvh) {
+  .grow-stage, html.wipe .hero-stage, html.scrub .hero-stage { height: 100dvh; }
+}
