@@ -29,6 +29,7 @@
 
   /* Elementos manejados por el scroll */
   const nav = $('#nav');
+  const topbar = $('.topbar');
   const wa = $('#wa-float');
   const hero = $('.hero');
   const contact = $('#contacto');
@@ -103,7 +104,7 @@
 
   let pinned = false;
   let ticking = false;
-  const last = { stage: -1, p: -1, v: -1, nav: null, wa: null, sy: null };
+  const last = { stage: -1, p: -1, v: -1, w: -1, nav: null, bar: null, wa: null, sy: null };
 
   function stageFor(p) {
     if (p < 0.04) return 0;
@@ -119,11 +120,20 @@
     const y = scrollY;
 
     // Barra de navegación y botón flotante
-    const scrolled = y > 40;
+    const scrolled = y > 28;
     if (scrolled !== last.nav) { nav.classList.toggle('scrolled', scrolled); last.nav = scrolled; }
+    // Franja de horarios en PC: aparece cuando el hero ya pasó por completo
+    const barOn = y >= hero.offsetHeight - 40;
+    if (barOn !== last.bar) { topbar.classList.toggle('show', barOn); nav.classList.toggle('with-bar', barOn); last.bar = barOn; }
     const cRect = contact.getBoundingClientRect();
     const showWa = y > hero.offsetHeight * 0.7 && cRect.top > vh * 0.85;
     if (showWa !== last.wa) { wa.classList.toggle('show', showWa); last.wa = showWa; }
+
+    // Hero en celular: la foto se revela sobre el boceto con el scroll
+    if (root.classList.contains('wipe')) {
+      const w = Math.round(clamp((heroProgress() - 0.08) / 0.72) * 1000) / 1000;
+      if (w !== last.w) { last.w = w; stage.style.setProperty('--wipe', w); }
+    }
 
     if (pinned) return;
 
@@ -178,7 +188,7 @@
     pinned = false;
     root.classList.remove('pinned');
     steps.forEach((s) => s.classList.remove('on'));
-    Object.assign(last, { stage: -1, p: -1, v: -1, sy: null });
+    Object.assign(last, { stage: -1, p: -1, v: -1, w: -1, sy: null });
     update();
   }
   reduce.addEventListener('change', (e) => (e.matches ? pinToFinalStates() : unpin()));
@@ -303,6 +313,7 @@
   function applyHeroMode() {
     const gated = MQLS.some((m) => m.matches);
     root.classList.toggle('scrub', !gated);      // el CSS se re-evalúa solo; esto cubre el JS
+    root.classList.toggle('wipe', gated && !reduce.matches);   // celular: revelado boceto a foto con dos imágenes
     if (gated) disableScrub(); else enableScrub();
     update();
   }

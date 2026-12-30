@@ -7,6 +7,7 @@
 - **WhatsApp de Fernando:** solo el 099 516 722 (Gonzalo) figura como WhatsApp. ¿El 099 817 411 también tiene WhatsApp?
 - **Redes sociales:** no se encontraron. ¿Tienen Instagram o Facebook?
 - **Logo de VitaVerde:** no existe. El sitio usa un wordmark de texto.
+- **Para las preguntas frecuentes:** zona de trabajo (¿Montevideo, todo Uruguay?), referencias de clientes o trabajos, y tiempos de entrega. Con esos datos se agregan preguntas nuevas.
 - **Blog:** 3 artículos de 2023 y 2024 en la web vieja. No se incluyeron. ¿Se migran?
 
 ## Fotos que hay que conseguir

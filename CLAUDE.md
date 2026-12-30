@@ -17,6 +17,7 @@ Contexto de producto: `PRODUCT.md` (usuarios, posicionamiento, restricciones). S
 - Zona de trabajo: el sitio dice "Uruguay". El usuario mencionó Montevideo y el logo viejo dice "Punta del Este"; el dueño debe indicarla.
 - Logo de VitaVerde (no existe; se usa wordmark de texto).
 - Fotos de trabajos reales (las de "Últimos proyectos" parecen de banco de imágenes).
+- Preguntas frecuentes: faltan zona de trabajo, referencias y tiempos de entrega; el dueño debe darlos.
 - Redes sociales: no encontradas.
 
 ## Decisiones de diseño
@@ -25,9 +26,10 @@ Contexto de producto: `PRODUCT.md` (usuarios, posicionamiento, restricciones). S
 - Dirección: fresca y luminosa (blanco roto verdoso, salvia, verde bosque, piedra). La sección de valores lleva un tono cálido humano (lino y miel).
 - Acento miel en dosis raras (foco, énfasis). La CTA de WhatsApp va en verde bosque.
 - Tipografías: Bricolage Grotesque (display), Figtree (cuerpo), DM Mono (etiquetas).
-- Hero: transición de un boceto (acuarela y tinta) a la foto final, controlada por el scroll. `assets/hero-scrub.mp4` se arma con ffmpeg a partir de `raw/hero-boceto.jpg` y `raw/hero-final.jpg` (barrido suave, sin video de IA; receta en ESTADO.md). Imágenes de ambiente hechas con IA. Escritorio: el video avanza con el scroll (hero de 400vh). Celular, tablet vertical y movimiento reducido: imagen fija `hero-ending.jpg`. Las 5 condiciones están en `window.HERO_GATES` (index.html) y en el CSS: deben coincidir.
+- Hero: transición de un boceto (acuarela y tinta) a la foto final, controlada por el scroll. `assets/hero-scrub.mp4` se arma con ffmpeg a partir de `raw/hero-boceto.jpg` y `raw/hero-final.jpg` (barrido suave, sin video de IA; receta en ESTADO.md). Imágenes de ambiente hechas con IA. Escritorio: el video avanza con el scroll (hero de 400vh). Celular y tablet vertical: el boceto se revela como foto con el scroll usando dos imágenes (`hero-sketch-m.webp` sobre `hero-ending.jpg`, clip-path con `--wipe`, hero de 230svh, clase `html.wipe`), sin descargar el video. Movimiento reducido: imagen fija `hero-ending.jpg`. Las 5 condiciones están en `window.HERO_GATES` (index.html) y en el CSS: deben coincidir.
 - Interacción distintiva: "Proceso que crece". Un video de una planta (`assets/proceso-scrub.mp4`) avanza con el scroll a lo largo de los 4 pasos; con movimiento reducido o si falla, imagen fija `proceso-ending.png`. El poster del video es el primer cuadro (`proceso-start.png`), nunca el final.
-- Servicios: fila resumen de 4 (enlaces a cada detalle) y una enredadera botánica en el margen que crece con el scroll, con un nodo por servicio.
+- Servicios: en escritorio, fila resumen de 4 (enlaces a cada detalle); en celular se oculta y Servicios va primero, antes de Quiénes somos (CSS `order`), con los valores en lista compacta. Enredadera botánica en el margen que crece con el scroll, con un nodo por servicio. Fotos de servicios con `saturate(.78)`.
+- Celular: franja fina con el horario arriba (`.topbar`): en celular se va al scrollear; en escritorio aparece cuando el hero terminó. Flechas y signos como SVG (máscaras CSS), no como texto.
 - Contacto: tarjeta verde con foto de fondo oscurecida; teléfonos con 44 px de alto táctil. Ícono de WhatsApp (logo) en los 3 botones.
 - Trabajos realizados: 5 fotos de ejemplo de Unsplash (PROVISORIO, con nota visible), a reemplazar por fotos propias. Nunca imágenes de IA.
 - Fotos de la web actual: solo como ambiente de servicios, nunca como trabajos propios.

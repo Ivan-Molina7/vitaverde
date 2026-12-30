@@ -26,7 +26,9 @@
     document.documentElement.classList.add('js');
     /* Respaldo: si main.js no termina de cargar, se retira .js y todo el contenido queda visible */
     window.__vvBoot = setTimeout(function () { document.documentElement.classList.remove('js'); }, 5000);
+    /* Escritorio: video con scroll (.scrub). Celular y tablet vertical: revelado boceto a foto con dos imágenes (.wipe). Movimiento reducido: foto fija. */
     if (!HERO_GATES.some(function (q) { return matchMedia(q).matches; })) document.documentElement.classList.add('scrub');
+    else if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('wipe');
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -35,6 +37,7 @@
 </head>
 <body>
   <a class="skip" href="#main">Saltar al contenido</a>
+  <p class="topbar">Lun a Vie 8 a 18 h · Sáb 8 a 12 h · Dom cerrado</p>
 
   <!-- Capa de ambiente fija: luz suave que deriva lentamente -->
   <div class="ambient" aria-hidden="true"><span></span><span></span></div>
@@ -64,6 +67,7 @@
         <div class="hero-media" id="hero-media" aria-hidden="true">
           <img class="hero-still" src="assets/hero-ending.jpg" alt="" width="1600" height="900" fetchpriority="high">
           <img class="hero-poster" id="hero-poster" alt="" width="1600" height="900">
+          <div class="hero-sketch" aria-hidden="true"></div>
           <video class="hero-video" id="hero-video" preload="none" muted playsinline aria-hidden="true" tabindex="-1"></video>
           <svg class="ring" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="126" stroke-linecap="round" style="stroke-dashoffset:var(--ld,126)"/></svg>
         </div>
@@ -152,7 +156,7 @@
           <div class="service-text">
             <span class="num">01</span>
             <h3>Diseño y construcción de jardines</h3>
-            <p>Pensamos el jardín con vos y lo construimos de principio a fin: plantas, caminos, césped y riego, según el clima, el suelo y la luz de tu terreno.</p>
+            <p>Pensamos el jardín con vos y lo construimos de principio a fin.<span class="more"> Plantas, caminos, césped y riego, según el clima, el suelo y la luz de tu terreno.</span></p>
             <ul class="chips"><li>Diseño a medida</li><li>Elección de plantas</li><li>Construcción completa</li></ul>
           </div>
         </article>
@@ -176,7 +180,7 @@
           <div class="service-text">
             <span class="num">03</span>
             <h3>Mantenimiento de áreas verdes</h3>
-            <p>Poda, corte de césped, control de malezas, fertilización y tratamientos para plantas. También mejoramos el suelo y el drenaje cuando hace falta.</p>
+            <p>Poda, corte de césped, control de malezas, fertilización y tratamientos para plantas.<span class="more"> También mejoramos el suelo y el drenaje cuando hace falta.</span></p>
             <ul class="chips"><li>Poda</li><li>Césped</li><li>Malezas</li><li>Fertilización</li></ul>
           </div>
         </article>
@@ -188,7 +192,7 @@
           <div class="service-text">
             <span class="num">04</span>
             <h3>Venta de productos</h3>
-            <p>Flores, plantas, tierra, césped y piedras decorativas. Si no sabés qué elegir, te ayudamos según el lugar donde van.</p>
+            <p>Flores, plantas, tierra, césped y piedras decorativas.<span class="more"> Si no sabés qué elegir, te ayudamos según el lugar donde van.</span></p>
             <ul class="chips"><li>Flores y plantas</li><li>Tierra</li><li>Césped</li><li>Piedras decorativas</li></ul>
           </div>
         </article>
@@ -258,10 +262,10 @@
     </section>
 
     <dialog class="lightbox" id="lightbox" aria-label="Galería de trabajos">
-      <button class="lb-btn lb-close" type="button" aria-label="Cerrar galería">&times;</button>
-      <button class="lb-btn lb-prev" type="button" aria-label="Foto anterior">&#8249;</button>
+      <button class="lb-btn lb-close" type="button" aria-label="Cerrar galería"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <button class="lb-btn lb-prev" type="button" aria-label="Foto anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
       <figure class="lb-fig"><img class="lb-img" alt="" decoding="async"><figcaption class="lb-cap"></figcaption></figure>
-      <button class="lb-btn lb-next" type="button" aria-label="Foto siguiente">&#8250;</button>
+      <button class="lb-btn lb-next" type="button" aria-label="Foto siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
       <p class="lb-count" aria-live="polite"></p>
     </dialog>
 
@@ -274,24 +278,32 @@
         </header>
         <div class="faq-list stagger">
           <details class="qa">
-            <summary>¿Trabajan con espacios de cualquier tamaño?</summary>
-            <p>Sí. Desde balcones y patios chicos hasta grandes áreas verdes, chacras y campos deportivos, con el mismo cuidado.</p>
-          </details>
-          <details class="qa">
             <summary>¿Cómo pido un presupuesto?</summary>
             <p>Escribinos por WhatsApp al 099 516 722 o llamanos. Nos contás qué necesitás y lo adaptamos a tu espacio y a tus gustos.</p>
           </details>
           <details class="qa">
+            <summary>¿Qué días y horarios atienden?</summary>
+            <p>De lunes a viernes de 8 a 18 h y los sábados de 8 a 12 h. Los domingos estamos cerrados.</p>
+          </details>
+          <details class="qa">
+            <summary>¿Con qué tipo de lugares trabajan?</summary>
+            <p>Con balcones, patios y jardines, y también con edificios, complejos residenciales, barrios privados, chacras y campos deportivos.</p>
+          </details>
+          <details class="qa">
+            <summary>¿Hacen el diseño y también la obra?</summary>
+            <p>Sí. Empezamos con una consulta inicial, planificamos el diseño, ejecutamos e instalamos, y después nos ocupamos de la gestión y el mantenimiento.</p>
+          </details>
+          <details class="qa">
             <summary>¿Qué incluye el mantenimiento?</summary>
-            <p>Poda, corte de césped, control de malezas, fertilización, tratamientos para plantas y mantenimiento del riego. Lo ajustamos a cada jardín.</p>
+            <p>Poda, corte de césped, control de malezas, fertilización, tratamientos fitosanitarios y riego, y también el cuidado del suelo y del drenaje.</p>
+          </details>
+          <details class="qa">
+            <summary>¿Instalan y mantienen el riego?</summary>
+            <p>Sí: riego por aspersión, por goteo o híbrido, con instalación y mantenimiento.</p>
           </details>
           <details class="qa">
             <summary>¿Me ayudan a elegir las plantas?</summary>
             <p>Sí. Te asesoramos según el clima, el suelo y la luz que recibe tu jardín.</p>
-          </details>
-          <details class="qa">
-            <summary>¿Qué productos venden?</summary>
-            <p>Flores, plantas, tierra, césped y piedras decorativas.</p>
           </details>
         </div>
       </div>
